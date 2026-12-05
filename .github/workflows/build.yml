@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: FabricMC/fabric-example-mod
+          ref: 1.21.11
+          path: _example
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Take Fabric versions and Gradle wrapper from the example mod
+        run: |
+          grep -E '^(minecraft_version|yarn_mappings|loader_version|loom_version|fabric_api_version|fabric_version)=' _example/gradle.properties >> gradle.properties
+          cp -r _example/gradle ./gradle
+          cp _example/gradlew _example/gradlew.bat ./
+          chmod +x gradlew
+          echo "---- gradle.properties ----"; cat gradle.properties
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blastcolor-jar
+          path: build/libs/*.jar
