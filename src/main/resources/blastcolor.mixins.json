@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.flyecs.blastcolor.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ArmorFeatureRendererMixin",
+    "EquipmentRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
